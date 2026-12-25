@@ -1,0 +1,865 @@
+# Copy of Malaysian Legal MCP Servers Guide
+
+---
+
+## You
+
+There is no public REST API or official MCP server provided directly by kehakiman.gov.my, because the Malaysian Judiciary restricts direct system integrations to registered legal practitioners and authorized government agencies. However, there are hosted MCP servers and alternative APIs built specifically for Malaysian court judgments, legislation, and Hook webhooks. [1] (https://ecourtservices.kehakiman.gov.my/Ticket/Search2?cultureCode=ms), [2] (https://www.kehakiman.gov.my/ms/e-kehakiman), [3] (https://github.com/matematicsolutions/my-eli-mcp), [4] (https://mcp-marketplace.io/server/io-github-indotender-malaysia-court), [5] (http://gethook.app)
+
+1. Ready-to-Use Malaysian Legal MCP Servers
+
+If you want to connect Malaysian court data or laws directly to an AI assistant (like Claude Desktop, Cursor, or VS Code) via Model Context Protocol (MCP), use one of these remote servers:
+• Malaysia CourtDB MCP — Searches Malaysian court judgments, cases, judges, and party records across the Federal Court, Court of Appeal, High Court, Sessions Court, and Magistrates' Court.
+	• How to connect: Add the Streamable HTTP URL https://my.courtdb.org/mcp as a custom connector (uses Google OAuth).
+	• CLI setup: claude mcp add --transport http malaysia-court https://my.courtdb.org/mcp [1] (https://mcpmarket.com/server/malaysia-courtdb), [2] (https://mcp-marketplace.io/server/io-github-indotender-malaysia-court), [3] (https://my.courtdb.org/mcp), [4] (https://skills-hub.ai/mcp-servers/io-github-indotender-malaysia-court)
+• Malaysia Company Registry & Court Cases MCP — Connects SSM company data (1.7M+ entities) with over 26,000 Malaysian court cases so you can query litigation history by company name, SSM number, or case details.
+	• Endpoint URL: https://thecompanyatlas.com/mcp/malaysia [1] (https://mcpservers.org/servers/thecompanyatlas/malaysia-company-court-mcp), [2] (https://mcpmarket.com/server/malaysia-companies-courts), [3] (https://mcp-marketplace.io/server/io-github-thecompanyatlas-malaysia-company-court)
+• Laws of Malaysia Online MCP (my-eli-mcp) — Fetches metadata and full PDF text of Malaysian federal Acts directly from lom.agc.gov.my with no API key required. [1] (https://github.com/matematicsolutions/my-eli-mcp)
+
+2. Hook (gethook.app) API & MCP
+
+Since you had Hook open earlier, it also supports programmatic webhooks and MCP approvals: [1] (http://gethook.app)
+• Webhook API: You can send HTTP POST or PUT requests directly to your workspace URL (https://gethook.app<your-key>) without an SDK to trigger iPhone push notifications or Live Activities.
+• MCP & Tokens: Check the API and tokens and MCP and approvals links in the footer of gethook.app to connect Hook to an AI agent for push-based action approvals. [1] (http://gethook.app)
+
+3. Official Malaysian Government Data APIs
+
+If you are looking for official public endpoints rather than third-party wrappers:
+• data.gov.my OpenAPI — Malaysia's official open data portal offers documented REST APIs for public government datasets (though live case-by-case e-Kehakiman dockets are not included). [1] (https://developer.data.gov.my/)
+• Direct Scraping / Monitoring Workaround: Public pages on ecourtservices.kehakiman.gov.my (such as the daily Cause List and Document Verifier) do not have public JSON APIs. Developers typically use a scheduled script (e.g., Python/Node) to check those public web endpoints and forward updates to a webhook service like Hook. [1] (https://ecourtservices.kehakiman.gov.my/CauseList), [2] (https://ecourtservices.kehakiman.gov.my/Document/Verifier/?cultureCode=ms), [3] (http://gethook.app)
+Which setup are you trying to build right now so I can give you the exact config or code snippet?
+• Connecting a Malaysian court/law MCP to Claude, Cursor, or your own app
+• Sending alerts from kehakiman.gov.my (like Cause Lists) to your iPhone via Hook
+• Finding an API for api.getzeki.app or another specific service
+
+---
+
+## AI Studio
+
+It looks like you pasted an earlier assistant response without adding your choice or follow-up question. 
+
+Before we jump into code or config, two quick corrections/clarifications on the text you pasted so you don't hit a snag:
+* **Hook webhook URL format:** In the pasted text, `https://gethook.app<your-key>` is missing the path—workspace endpoints on Hook use the format `https://gethook.app/workspace/<your-workspace-key>` (optionally followed by a topic path like `/deploys`).
+* **`my-eli-mcp` setup & scope:** Unlike the two hosted remote URLs, `my-eli-mcp` runs locally via Python (cloned from GitHub and installed with `pip install -e .`), looks up principal Acts on `lom.agc.gov.my` by their numeric Act number, and does not currently support free-text search or subsidiary legislation/amendments.
+
+Which one would you like me to build or troubleshoot for you right now?
+
+1. **Malaysian Legal MCP setup:** Exact JSON/CLI config for Claude Desktop, Claude Code, Cursor, or VS Code (for `my.courtdb.org/mcp`, `thecompanyatlas.com/mcp/malaysia`, or local `my-eli-mcp`).
+2. **e-Kehakiman Cause List → iPhone alerts via Hook:** A working Python/Node script (plus cron/GitHub Actions schedule) that checks `ecourtservices.kehakiman.gov.my/CauseList` for a specific court location, judge/group, or hearing date and pushes formatted notifications to your Hook endpoint.
+3. **Hook MCP / Live Activities:** Setting up Hook's `/docs/mcp` approval flow or `PUT /api/live-activity/stream/...` updates.
+4. **`api.getzeki.app` or something else:** Let me know what you're trying to integrate with it (or share the endpoint/error you're seeing), and I'll help from there.
+
+---
+
+## You
+
+It’s for my investigation app build we need Malaysian Sabah Sarawak uk New York etc etc 
+Then we need bank firebase connect then the SSM companies afterall actually a follow the money trail involved here
+
+---
+
+## AI Studio
+
+To build a cross-border **"follow the money"** investigation app spanning Malaysia (including Sabah, Sarawak, and Labuan), the UK, and New York—backed by Firebase and bank feeds—you need to account for two realities early on: **how differently corporate/court data is exposed across those jurisdictions**, and **how to model a money trail in Firebase without hitting Firestore query limits**.
+
+Here is the practical architecture and data-source blueprint.
+
+---
+
+### 1. Cross-Jurisdiction Corporate & Court Data Matrix
+
+| Jurisdiction | Corporate Ownership & Registry Data | Key Blind Spot / Legal Nuance | Court & Litigation Data |
+| :--- | :--- | :--- | :--- |
+| **Malaysia (Federal & Labuan)** | • **The Company Atlas MCP** (`thecompanyatlas.com/mcp/malaysia`): Covers ~1.7M companies, LLPs, and Labuan entities linked to ~26k court cases.<br>• **SSM MyData / e-Info** (or CTOS/Experian Malaysia): Required if you need **directors, shareholders, financial filings, and bank charges**. | The free Atlas dataset is thin on ownership details (status/address mostly exist for ~20k Labuan entities; for most SSM entities you only get name, registration numbers, type, and year). You **must** integrate paid SSM extracts or licensed credit-bureau APIs for shareholder/director links. | • **Malaysia CourtDB MCP** (`my.courtdb.org/mcp`) & **Company Atlas**.<br>• **e-Kehakiman** (`ecourtservices.kehakiman.gov.my`) for public Cause Lists (no public REST API). |
+| **Sabah & Sarawak** | • **Sdn Bhd / Bhd companies:** Registered federally under **SSM**.<br>• **Sole proprietorships & partnerships:** Registered locally—**not in SSM**. | **Huge trap:** SSM's Registration of Businesses Act only covers Peninsular Malaysia + Labuan. In **Sarawak**, businesses register under the *Businesses, Professions and Trade Licensing Ordinance (Cap. 33)*; in **Sabah**, trade licenses sit with local councils under the *Sabah Trades Licensing Ordinance*. | **Separate court portal:** Sabah and Sarawak fall under the **High Court in Sabah and Sarawak** (separate case/cause-list system from Peninsular Malaya's `ecourtservices`), feeding up to the federal Court of Appeal and Federal Court. |
+| **United Kingdom** | • **Companies House REST API** (free, official): Full company profiles, **officers**, **PSCs (Persons with Significant Control / beneficial owners)**, **registered charges/mortgages** (shows which banks lent to the company), and insolvency history.<br>• **UK Land Registry (Overseas Entities Register):** Tracks foreign/offshore shell companies holding UK property. | Best open API of all your jurisdictions—build your unified entity schema around its richness (e.g., mapping PSC percentages and bank charge-holders). | • **The National Archives — Find Case Law API** (official XML/Atom/search).<br>• Insolvency & Companies Court notices via **The Gazette API**. |
+| **New York & US** | • **NY Dept. of State (NY DOS)** via NY Open Data (`data.ny.gov` Socrata REST API): NY corporations/LLCs, DOS IDs, registered agents, filing status.<br>• **SEC EDGAR API** (free, official JSON): Public companies, 10-K/10-Q, Form 4 insiders, 13D/13G major holders. | Unlike the UK, **NY/Delaware LLCs do not expose beneficial owners publicly**. (FinCEN's BOI registry is restricted to law enforcement/authorized institutions, not public investigative apps.) You often have to trace via registered agents, addresses, SEC filings, or litigation exhibits. | • **CourtListener API** (Free Law Project): Free REST API for federal & state case law/dockets.<br>• **PACER** (federal dockets, paid per page) & **NY eCourts (NYSCEF / WebCivil Supreme)**. |
+| **Offshore & Sanctions Glue** | • **ICIJ Offshore Leaks** (Panama/Pandora/Paradise Papers downloadable CSV/Neo4j graph — crucial for linking Labuan/BVI/UK/NY shells).<br>• **OpenCorporates API** (cross-border ID normalization). | Essential for bridging cross-border jumps when the same director, address, or registered agent pops up in Labuan, London, and Manhattan. | • **OpenSanctions API**: Sanctions lists, Politically Exposed Persons (PEPs), and criminal/regulatory watchlists across MY, UK, US, and global bodies. |
+
+---
+
+### 2. "Bank + Firebase Connect" Architecture
+
+Because you cannot legally query another person's live bank account without authorization, "bank + Firebase" in an investigation app needs **two ingestion paths** feeding **one normalized money-trail schema**:
+
+#### Path A: Bank Data Ingestion (Cloud Functions → Firestore)
+1. **Consented Live Bank Feeds (when investigating your own client's/subject's authorized accounts):**
+   * **US / NY:** **Plaid** or **Teller** → webhook → Firebase Cloud Function → Firestore.
+   * **UK:** **TrueLayer** or **Yapily** (FCA Open Banking) → webhook → Firebase Cloud Function → Firestore.
+   * **Malaysia:** There is no open Plaid-style API for arbitrary investigative pulls; for consented accounts, aggregators like **Brankas** or **Finverse** handle bank authorization, sending normalized transactions to your Firebase backend.
+   * *Security rule:* Never store banking tokens in Firestore client-readable docs. Keep access tokens in **Google Cloud Secret Manager** or encrypted server-side collections accessible only by Cloud Functions.
+2. **Investigative Document Ingestion (what investigators actually use 80% of the time):**
+   * Upload **Maybank / CIMB / Public Bank / UK / US PDF or CSV bank statements** (or court discovery bundles) to **Firebase Storage**.
+   * Trigger a **Cloud Function** → run **Document AI / OCR + structured LLM extraction** → parse date, counterparty name, account/reference number, SWIFT/DuitNow/ACH reference, debit/credit, and currency → write to Firestore with an exact `pageNumber` & `sourceFileId` for chain-of-custody.
+
+#### Path B: Follow-the-Money Graph Model in Firebase (Firestore)
+Firestore is a document database, not a native graph database. If you nest transactions inside company documents, multi-hop tracing (`Person → SSM Co → Labuan Co → UK Co → NY Bank Account`) breaks down fast. Instead, model **Nodes + Edges + Transactions** as flat top-level collections (scoped by `caseId`):
+
+```text
+investigations/{caseId}
+  ├── entities/{entityId}
+  │     type: "person" | "company" | "bank_account" | "property" | "court_case"
+  │     name: string
+  │     jurisdiction: "MY" | "MY-SBH" | "MY-SWK" | "MY-LBN" | "UK" | "US-NY"
+  │     externalIds: { ssm: "199001009294", ukCh: "01234567", nyDos: "5543210" }
+  │     flags: ["pep", "sanctioned", "struck_off"]
+  │
+  ├── edges/{edgeId}   <-- Ownership, Control, Litigation, Bank Signatory
+  │     fromEntityId: string
+  │     toEntityId: string
+  │     relation: "director" | "shareholder" | "psc" | "charge_holder" | "litigant" | "signatory"
+  │     ownershipPct: number | null
+  │     validFrom: timestamp | null
+  │     validTo: timestamp | null
+  │     evidenceRef: { sourceType: "uk_ch_api" | "ssm_ctc" | "courtdb", docId: string, page?: number }
+  │
+  └── transactions/{txId}   <-- Actual Money Flow
+        fromAccountId: string   // entityId of type "bank_account"
+        toAccountId: string
+        amount: number
+        currency: "MYR" | "GBP" | "USD"
+        amountUsdNormalized: number
+        timestamp: timestamp
+        rail: "SWIFT" | "DuitNow" | "FPS" | "ACH" | "Wire" | "Cash"
+        reference: string
+        evidenceRef: { storagePath: string, page: number, lineHash: string }
+```
+
+**Why this pattern works:**
+* **Every claim has provenance (`evidenceRef`):** Crucial if your investigation leads to legal action, compliance reporting, or journalism.
+* **Cross-border normalization:** `amountUsdNormalized` lets you aggregate flows across MYR, GBP, and USD on a single timeline, while keeping the original currency intact.
+* **Graph visualization & scaling:** For 1–3 hop investigations, your frontend can pull a case's `entities`, `edges`, and `transactions` directly from Firestore and render an interactive money-flow graph using **Cytoscape.js** or **React Flow**. If your cases grow past thousands of nodes and you need automated circular-laundering or shortest-path detection, mirror `entities` + `edges` via a Firestore Cloud Function trigger into **Neo4j Aura**.
+
+---
+
+### Recommended Build Order
+
+If you tell me which part you want to code first, I can give you the exact schema, Cloud Functions, or API connectors:
+1. **Firebase Firestore Schema + Security Rules + Audit Log Setup** (case-scoped investigation backend).
+2. **Cross-Border Entity Lookup Service** (Cloud Function / Node API combining **UK Companies House**, **NY DOS (`data.ny.gov`)**, **OpenSanctions**, and **Malaysia CompanyAtlas/CourtDB** into one normalized `entities` + `edges` output).
+3. **Bank Statement PDF / Plaid → Firestore Transaction Pipeline** (extracting and linking bank transfers into the entity graph).
+
+---
+
+## You
+
+We need paynet connection that would be great i suppose
+
+---
+
+## AI Studio
+
+A **PayNet connection** makes complete sense conceptually for a Malaysian money-trail app—PayNet operates **DuitNow (Transfer & QR), FPX, IBG, JomPAY, and Malaysia's National Fraud Portal (NFP)**—but before you design around it, there is a critical regulatory and technical boundary you need to factor in.
+
+### The Reality Check: What PayNet Will and Won't Let You Connect To
+
+1. **You cannot query someone else's DuitNow/bank trail via PayNet directly.**
+   * PayNet is a clearing/settlement network, not an investigative lookup database. Under Malaysia's **Financial Services Act 2013 (FSA)** / **IFSA 2013** banking secrecy laws and **PDPA**, neither PayNet nor Malaysian banks offer an API where a private app can query an NRIC, SSM number, or bank account to inspect third-party DuitNow flows.
+   * **National Fraud Portal (NFP):** While PayNet runs the NFP specifically to trace mule-account money trails across Malaysian banks, access is restricted to **Bank Negara Malaysia (BNM), PDRM / NSRC, and licensed financial institutions**.
+2. **Direct PayNet API onboarding is heavy.**
+   * Connecting directly to PayNet's RPP/DuitNow/FPX infrastructure requires being a **licensed bank, e-money issuer, or approved Third-Party Acquirer (TPA)**—or being formally sponsored by a participating Malaysian bank—with mTLS, JWS payload signing, static IP whitelisting, and formal PayNet certification.
+
+---
+
+### How to Actually Use "PayNet" in Your Investigation App (3 Practical Paths)
+
+Depending on what role PayNet plays in your app, here is how teams in Malaysia actually build this on Firebase:
+
+#### Path 1: Tracing DuitNow / FPX / IBG Trails via Bank-Statement Reference Matching (Most Valuable for Investigations)
+Even without a direct PayNet API socket, **every Malaysian bank statement carries PayNet's clearing fingerprints** (Maybank, CIMB, Public Bank, RHB, Hong Leong, AmBank, etc.). When funds move across Malaysian banks, statements embed:
+* **DuitNow / RPP End-to-End Reference IDs**
+* **FPX / IBG Transaction IDs** and **JomPAY Biller Codes / Ref-1 & Ref-2**
+* Counterparty account names, masked IDs, and payment descriptions
+
+**How to build this in Firebase:**
+* Upload bank PDFs/CSVs (from liquidators, corporate audit clients, fraud victims, or court discovery) to **Firebase Storage**.
+* Run a **Cloud Function parser** tuned specifically for Malaysian bank formats to extract `rail: "DuitNow" | "FPX" | "IBG" | "SWIFT"`, `paynetRefId`, `billerCode`, `timestamp`, `amount`, and `counterpartyName`.
+* When Account A (Maybank) shows an outgoing transfer with a matching **PayNet Reference ID / exact timestamp + MYR amount** to Account B (CIMB) in another uploaded bundle, Firestore automatically links the two `bank_account` nodes as a **verified cross-bank transfer edge**—and connects the recipient name/BRN to your **SSM, Sabah/Sarawak, Labuan, UK, and NY** entity graph.
+
+#### Path 2: Consented Live Bank Feeds (For Clients / Victims Authorizing Their Own Accounts)
+If your workflow lets a fraud victim, whistleblowing client, or audited business **connect their own Malaysian bank account** live into Firebase:
+* Don't try to integrate raw PayNet RPP APIs yourself. Use an **Open Finance / bank-data aggregator** operating in Malaysia (e.g., **Finverse** or **Brankas**) or corporate host-to-host banking APIs via your sponsoring bank (for your own corporate accounts).
+* Flow: `User OAuth consent -> Aggregator API / Webhook -> Firebase Cloud Function -> Normalized Firestore transactions`.
+
+#### Path 3: Accepting DuitNow QR / FPX Payments Inside Your App
+If you want PayNet connected so **investigators/clients can pay retainers, report fees, or escrow via DuitNow QR or FPX**:
+* Connect through a **PayNet-certified Malaysian payment gateway / TPA** (such as **Razorpay Curlec, Stripe Malaysia FPX, Billplz, senangPay, or iPay88**) instead of raw PayNet.
+* Their webhook fires straight into a **Firebase Cloud Function** to verify the signature and unlock access/records in Firestore.
+
+---
+
+### Which PayNet Piece Should We Build First?
+
+Tell me which of these matches what you need right now, and I'll write the exact Firebase code and schema for it:
+1. **Malaysian Bank & PayNet Trail Parser (Cloud Function + Firestore Schema):** Parsing DuitNow / FPX / IBG / JomPAY / SWIFT lines from Malaysian bank statements (Maybank/CIMB/Public Bank style) and matching PayNet Reference IDs across accounts in your investigation graph.
+2. **DuitNow / FPX Webhook → Firebase Integration:** A clean Cloud Function webhook + security verification handler if you're collecting payments or connecting an Open Finance aggregator.
+3. **Full Multi-Jurisdiction Graph Data Model:** The exact Firestore collections, indexes, and TypeScript interfaces tying **PayNet/bank transfers + SSM + Sabah/Sarawak + Labuan + UK Companies House + NY DOS** together.
+
+---
+
+## You
+
+Alll
+
+---
+
+## AI Studio
+
+Here is the complete, production-structured **Firebase TypeScript starter kit** combining all three pieces into one cohesive architecture:
+
+```text
+firebase-investigation-app/
+├── firestore.rules
+├── firestore.indexes.json
+└── functions/src/
+    ├── types/investigation.ts          # Part 1: Unified MY / SBH / SWK / LBN / UK / NY graph schema
+    ├── adapters/entityNormalizer.ts    # Part 1B: SSM, Sabah/Sarawak, UK CH, NY DOS -> Graph mapper
+    ├── parsers/paynetTrailParser.ts    # Part 2: DuitNow/FPX/IBG/JomPAY/SWIFT parser + cross-bank linker
+    ├── webhooks/paynetWebhook.ts       # Part 3: DuitNow/FPX & Open Finance webhook (HMAC + idempotent)
+    └── index.ts
+```
+
+---
+
+### Part 1: Multi-Jurisdiction Graph Schema, Rules & Indexes
+
+#### `functions/src/types/investigation.ts`
+Models **Entities**, **Edges**, **Transactions**, and **Chain-of-Custody Evidence** across Malaysia (Federal SSM, Sabah, Sarawak, Labuan), UK, and New York.
+
+```typescript
+import { Timestamp } from 'firebase-admin/firestore';
+
+export type Jurisdiction =
+  | 'MY'       // Peninsular Malaysia / Federal SSM
+  | 'MY-SBH'   // Sabah (Trades Licensing Ord. / High Court in Sabah & Sarawak)
+  | 'MY-SWK'   // Sarawak (Cap. 33 Businesses Ord. / High Court in Sabah & Sarawak)
+  | 'MY-LBN'   // Labuan IBFC
+  | 'UK'       // Companies House / Land Registry / UK Courts
+  | 'US-NY'    // NY DOS / SEC / NYSCEF
+  | 'OFFSHORE';// BVI, Cayman, SG, etc.
+
+export type EntityType =
+  | 'person'
+  | 'company'
+  | 'bank_account'
+  | 'property'
+  | 'court_case'
+  | 'proxy_id'; // Phone, NRIC, or BRN registered as a DuitNow proxy
+
+export type EdgeRelation =
+  | 'director'
+  | 'shareholder'
+  | 'psc'              // UK Person with Significant Control
+  | 'charge_holder'    // Bank/lender holding a registered charge/debenture
+  | 'signatory'        // Bank account authorized signatory
+  | 'litigant'         // Plaintiff/Defendant in CourtDB / e-Kehakiman / NYSCEF
+  | 'registered_agent' // Crucial for NY/Delaware/Labuan shells
+  | 'same_address'     // Shared corporate/residential footprint
+  | 'proxy_owner';     // Links DuitNow proxy_id -> person/company/bank_account
+
+export type PaymentRail =
+  | 'DuitNow'
+  | 'FPX'
+  | 'IBG'
+  | 'JomPAY'
+  | 'SWIFT'
+  | 'FPS'   // UK Faster Payments
+  | 'ACH'   // US ACH
+  | 'Wire'  // US Fedwire
+  | 'Cash'
+  | 'Unknown';
+
+export interface EvidenceRef {
+  evidenceId: string;
+  sourceType:
+    | 'bank_statement_pdf'
+    | 'open_finance_feed'
+    | 'paynet_gateway_webhook'
+    | 'ssm_extract'
+    | 'sarawak_cap33'
+    | 'sabah_trade_license'
+    | 'labuan_fsa'
+    | 'company_atlas'
+    | 'courtdb'
+    | 'uk_companies_house'
+    | 'ny_dos_api';
+  storagePath?: string;
+  externalRefId?: string;
+  pageNumber?: number;
+  sha256?: string;
+}
+
+export interface EntityDoc {
+  id: string;
+  caseId: string;
+  type: EntityType;
+  name: string;
+  normalizedName: string; // Uppercase, stripped punctuation for fuzzy matching
+  jurisdiction: Jurisdiction;
+  externalIds: {
+    ssmNew?: string;          // 12-digit SSM BRN (e.g. 201901000123)
+    ssmOld?: string;          // Legacy ROC/ROB (e.g. 123456-X)
+    sarawakCap33?: string;    // Sarawak Business Name reg no.
+    sabahTradeLicense?: string;
+    labuanRegNo?: string;     // LL / LF / LP numbers
+    ukCompanyNo?: string;     // 8-char Companies House ID
+    nyDosId?: string;         // NY Dept of State ID
+    secCik?: string;
+    bankCode?: string;        // e.g. MBBEMYKL, CIBBMYKL, BARCGB22
+    accountLast4?: string;
+    accountHash?: string;     // SHA-256 of full account no. (avoid raw PII duplication)
+    duitNowProxy?: string;    // Masked/normalized proxy
+    courtCaseNo?: string;
+  };
+  riskFlags: Array<'pep' | 'sanctioned' | 'struck_off' | 'litigation_active' | 'mule_suspect'>;
+  evidenceRefs: EvidenceRef[];
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+}
+
+export interface EdgeDoc {
+  id: string;
+  caseId: string;
+  fromEntityId: string;
+  toEntityId: string;
+  relation: EdgeRelation;
+  ownershipPct?: number | null;
+  confidence: number; // 0.0 to 1.0 (1.0 = official registry/statement)
+  validFrom?: Timestamp | null;
+  validTo?: Timestamp | null;
+  evidenceRef: EvidenceRef;
+  createdAt: Timestamp;
+}
+
+export interface TransactionDoc {
+  id: string;
+  caseId: string;
+  accountEntityId: string;       // The account statement this row came from
+  counterpartyEntityId?: string; // Resolved counterparty bank_account or entity
+  direction: 'debit' | 'credit';
+  amount: number;
+  currency: 'MYR' | 'GBP' | 'USD' | 'SGD' | string;
+  amountNormalizedUsd?: number;
+  txTimestamp: Timestamp;
+  rail: PaymentRail;
+  paynetRefId?: string;    // Extracted DuitNow RPP / FPX / IBG ref ID
+  swiftUetr?: string;      // SWIFT MT103 / ISO 20022 UETR UUID
+  jomPayBillerCode?: string;
+  jomPayRef1?: string;
+  counterpartyNameRaw: string;
+  descriptionRaw: string;
+  matchedPairTxId?: string; // Links debit in Bank A <-> credit in Bank B
+  evidenceRef: EvidenceRef;
+  createdAt: Timestamp;
+}
+```
+
+#### `firestore.indexes.json`
+Essential composite indexes so PayNet reference matching and multi-hop graph traversal stay fast:
+
+```json
+{
+  "indexes": [
+    {
+      "collectionGroup": "transactions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "caseId", "order": "ASCENDING" },
+        { "fieldPath": "paynetRefId", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "transactions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "caseId", "order": "ASCENDING" },
+        { "fieldPath": "swiftUetr", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "transactions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "caseId", "order": "ASCENDING" },
+        { "fieldPath": "txTimestamp", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "edges",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "caseId", "order": "ASCENDING" },
+        { "fieldPath": "fromEntityId", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "edges",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "caseId", "order": "ASCENDING" },
+        { "fieldPath": "toEntityId", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "entities",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "caseId", "order": "ASCENDING" },
+        { "fieldPath": "normalizedName", "order": "ASCENDING" }
+      ]
+    }
+  ]
+}
+```
+
+#### `firestore.rules`
+Lock down every case to assigned investigators; webhook logs and automated ledger links are written only by Cloud Functions (Admin SDK bypasses rules).
+
+```javascript
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isCaseMember(caseId) {
+      return request.auth != null &&
+        request.auth.uid in get(/databases/$(database)/documents/investigations/$(caseId)).data.memberUids;
+    }
+
+    function isCaseEditor(caseId) {
+      return isCaseMember(caseId) &&
+        get(/databases/$(database)/documents/investigations/$(caseId)).data.roles[request.auth.uid] in ['lead', 'investigator'];
+    }
+
+    match /investigations/{caseId} {
+      allow read: if isCaseMember(caseId);
+      allow update: if isCaseEditor(caseId);
+
+      match /entities/{entityId} {
+        allow read: if isCaseMember(caseId);
+        allow write: if isCaseEditor(caseId);
+      }
+
+      match /edges/{edgeId} {
+        allow read: if isCaseMember(caseId);
+        allow write: if isCaseEditor(caseId);
+      }
+
+      match /transactions/{txId} {
+        allow read: if isCaseMember(caseId);
+        // Prefer server-side writes from parsers/webhooks to preserve chain-of-custody
+        allow write: if false;
+      }
+
+      match /evidence/{evidenceId} {
+        allow read: if isCaseMember(caseId);
+        allow create: if isCaseEditor(caseId);
+        allow update, delete: if false; // Immutable audit chain
+      }
+    }
+
+    // Webhook idempotency & audit logs are strictly server-only
+    match /webhookEvents/{eventId} {
+      allow read, write: if false;
+    }
+  }
+}
+```
+
+---
+
+### Part 1B: Cross-Jurisdiction Entity Adapter
+
+#### `functions/src/adapters/entityNormalizer.ts`
+Normalizes payloads from **UK Companies House**, **NY DOS (`data.ny.gov`)**, **SSM / Sabah / Sarawak / Labuan**, into identical `EntityDoc` nodes.
+
+```typescript
+import { Timestamp } from 'firebase-admin/firestore';
+import { EntityDoc, EvidenceRef, Jurisdiction } from '../types/investigation';
+
+export function normalizeName(raw: string): string {
+  return raw
+    .toUpperCase()
+    .replace(/\b(SDN\.?\s*BHD\.?|BERHAD|PLT|LLP|LTD\.?|LIMITED|LLC|INC\.?|CORP\.?)\b/g, '')
+    .replace(/[^A-Z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function mapUkCompaniesHouseToEntity(
+  caseId: string,
+  chData: {
+    company_number: string;
+    company_name: string;
+    company_status?: string;
+  },
+  evidenceRef: EvidenceRef
+): Omit<EntityDoc, 'id'> {
+  const now = Timestamp.now();
+  return {
+    caseId,
+    type: 'company',
+    name: chData.company_name,
+    normalizedName: normalizeName(chData.company_name),
+    jurisdiction: 'UK',
+    externalIds: { ukCompanyNo: chData.company_number },
+    riskFlags: chData.company_status === 'dissolved' ? ['struck_off'] : [],
+    evidenceRefs: [evidenceRef],
+    createdAt: now,
+    updatedAt: now,
+  };
+}
+
+export function mapNyDosToEntity(
+  caseId: string,
+  nyData: {
+    dos_id: string;
+    current_entity_name: string;
+    entity_type?: string;
+  },
+  evidenceRef: EvidenceRef
+): Omit<EntityDoc, 'id'> {
+  const now = Timestamp.now();
+  return {
+    caseId,
+    type: 'company',
+    name: nyData.current_entity_name,
+    normalizedName: normalizeName(nyData.current_entity_name),
+    jurisdiction: 'US-NY',
+    externalIds: { nyDosId: nyData.dos_id },
+    riskFlags: [],
+    evidenceRefs: [evidenceRef],
+    createdAt: now,
+    updatedAt: now,
+  };
+}
+
+export function mapMalaysianEntity(
+  caseId: string,
+  myData: {
+    name: string;
+    jurisdiction: Extract<Jurisdiction, 'MY' | 'MY-SBH' | 'MY-SWK' | 'MY-LBN'>;
+    ssmNew?: string;
+    ssmOld?: string;
+    sarawakCap33?: string;
+    sabahTradeLicense?: string;
+    labuanRegNo?: string;
+  },
+  evidenceRef: EvidenceRef
+): Omit<EntityDoc, 'id'> {
+  const now = Timestamp.now();
+  return {
+    caseId,
+    type: 'company',
+    name: myData.name,
+    normalizedName: normalizeName(myData.name),
+    jurisdiction: myData.jurisdiction,
+    externalIds: {
+      ssmNew: myData.ssmNew,
+      ssmOld: myData.ssmOld,
+      sarawakCap33: myData.sarawakCap33,
+      sabahTradeLicense: myData.sabahTradeLicense,
+      labuanRegNo: myData.labuanRegNo,
+    },
+    riskFlags: [],
+    evidenceRefs: [evidenceRef],
+    createdAt: now,
+    updatedAt: now,
+  };
+}
+```
+
+---
+
+### Part 2: Malaysian Bank & PayNet Trail Parser + Cross-Bank Auto-Linker
+
+#### `functions/src/parsers/paynetTrailParser.ts`
+Extracts **DuitNow (RPP/OBW), FPX, IBG, JomPAY, and SWIFT** identifiers from Malaysian bank statement descriptions, saves the transaction, and **automatically links matching debits and credits across different banks** in the same investigation.
+
+```typescript
+import { getFirestore, Timestamp } from 'firebase-admin/firestore';
+import { PaymentRail, TransactionDoc } from '../types/investigation';
+
+export interface ParsedPayNetMetadata {
+  rail: PaymentRail;
+  paynetRefId?: string;
+  swiftUetr?: string;
+  jomPayBillerCode?: string;
+  jomPayRef1?: string;
+}
+
+/**
+ * Parses common Malaysian bank statement description patterns
+ * (Maybank, CIMB, Public Bank, RHB, Hong Leong, AmBank).
+ */
+export function parseMalaysianBankLine(description: string): ParsedPayNetMetadata {
+  const text = description.toUpperCase();
+
+  // 1. SWIFT UETR (ISO 20022 UUID format) or MT103 ref
+  const uetrMatch = text.match(
+    /\b([0-9A-F]{8}-[0-9A-F]{4}-4[0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12})\b/
+  );
+  if (uetrMatch || /\b(SWIFT|TT|RENTAS|FTT)\b/.test(text)) {
+    const ttRef = text.match(/\b(?:TT|FTT|RENTAS|REF)[:\s#-]*([A-Z0-9]{8,24})\b/);
+    return {
+      rail: 'SWIFT',
+      swiftUetr: uetrMatch?.[1],
+      paynetRefId: ttRef?.[1],
+    };
+  }
+
+  // 2. JomPAY (Biller Code + Ref-1)
+  if (text.includes('JOMPAY')) {
+    const biller = text.match(/\bBILLER[:\s#-]*(\d{4,6})\b/) ?? text.match(/\bJOMPAY\s+(\d{4,6})\b/);
+    const ref1 = text.match(/\bREF[- ]?1[:\s#-]*([A-Z0-9-]{4,30})\b/);
+    return {
+      rail: 'JomPAY',
+      jomPayBillerCode: biller?.[1],
+      jomPayRef1: ref1?.[1],
+      paynetRefId: biller && ref1 ? `JOMPAY-${biller[1]}-${ref1[1]}` : undefined,
+    };
+  }
+
+  // 3. FPX (Online banking checkout / B2B / B2C)
+  const fpxMatch = text.match(/\b(FPX[A-Z0-9]{8,24})\b/) ?? text.match(/\bFPX\b.*?([0-9]{10,22})/);
+  if (fpxMatch || text.includes('FPX')) {
+    return {
+      rail: 'FPX',
+      paynetRefId: fpxMatch?.[1],
+    };
+  }
+
+  // 4. DuitNow / RPP (Instant Transfer / DuitNow QR)
+  if (/\b(DUITNOW|RPP|INSTANT\s*TRF|OBW|QRPAY)\b/.test(text)) {
+    const rppRef =
+      text.match(/\b(20\d{6}[A-Z0-9]{8,20})\b/) ?? // PayNet date-prefixed End-to-End ID
+      text.match(/\b(?:RPP|OBW|DN|REF)[:\s#-]*([A-Z0-9]{8,28})\b/);
+    return {
+      rail: 'DuitNow',
+      paynetRefId: rppRef?.[1],
+    };
+  }
+
+  // 5. IBG (Interbank GIRO)
+  if (/\b(IBG|GIRO)\b/.test(text)) {
+    const ibgRef = text.match(/\b(?:IBG|GIRO|REF)[:\s#-]*([A-Z0-9]{6,22})\b/);
+    return {
+      rail: 'IBG',
+      paynetRefId: ibgRef?.[1],
+    };
+  }
+
+  return { rail: 'Unknown' };
+}
+
+/**
+ * Saves a parsed transaction and attempts to cross-link it with the opposite
+ * leg (debit <-> credit) in another bank account within the same case.
+ */
+export async function ingestAndLinkTransaction(
+  txInput: Omit<TransactionDoc, 'id' | 'createdAt' | 'matchedPairTxId'>
+): Promise<{ txId: string; matchedPairTxId?: string }> {
+  const db = getFirestore();
+  const txCol = db.collection(`investigations/${txInput.caseId}/transactions`);
+  const newTxRef = txCol.doc();
+
+  const parsed = parseMalaysianBankLine(txInput.descriptionRaw);
+  const rail = txInput.rail !== 'Unknown' ? txInput.rail : parsed.rail;
+  const paynetRefId = txInput.paynetRefId ?? parsed.paynetRefId;
+  const swiftUetr = txInput.swiftUetr ?? parsed.swiftUetr;
+
+  const oppositeDirection = txInput.direction === 'debit' ? 'credit' : 'debit';
+  let matchedDocId: string | undefined;
+
+  // Step 1: Exact PayNet Reference ID match (highest confidence)
+  if (paynetRefId) {
+    const snap = await txCol
+      .where('caseId', '==', txInput.caseId)
+      .where('paynetRefId', '==', paynetRefId)
+      .limit(5)
+      .get();
+
+    const candidate = snap.docs.find((d) => {
+      const data = d.data() as TransactionDoc;
+      return (
+        data.direction === oppositeDirection &&
+        data.currency === txInput.currency &&
+        Math.abs(data.amount - txInput.amount) < 0.01 &&
+        data.accountEntityId !== txInput.accountEntityId
+      );
+    });
+    matchedDocId = candidate?.id;
+  }
+
+  // Step 2: Fallback to SWIFT UETR match for cross-border MY <-> UK <-> NY wires
+  if (!matchedDocId && swiftUetr) {
+    const snap = await txCol
+      .where('caseId', '==', txInput.caseId)
+      .where('swiftUetr', '==', swiftUetr)
+      .limit(5)
+      .get();
+
+    const candidate = snap.docs.find((d) => {
+      const data = d.data() as TransactionDoc;
+      return data.direction === oppositeDirection && data.accountEntityId !== txInput.accountEntityId;
+    });
+    matchedDocId = candidate?.id;
+  }
+
+  // Step 3: Atomic write + bidirectional link
+  await db.runTransaction(async (t) => {
+    const now = Timestamp.now();
+    t.set(newTxRef, {
+      ...txInput,
+      id: newTxRef.id,
+      rail,
+      paynetRefId: paynetRefId ?? null,
+      swiftUetr: swiftUetr ?? null,
+      jomPayBillerCode: txInput.jomPayBillerCode ?? parsed.jomPayBillerCode ?? null,
+      jomPayRef1: txInput.jomPayRef1 ?? parsed.jomPayRef1 ?? null,
+      matchedPairTxId: matchedDocId ?? null,
+      createdAt: now,
+    });
+
+    if (matchedDocId) {
+      const pairRef = txCol.doc(matchedDocId);
+      t.update(pairRef, { matchedPairTxId: newTxRef.id });
+    }
+  });
+
+  return { txId: newTxRef.id, matchedPairTxId: matchedDocId };
+}
+```
+
+---
+
+### Part 3: DuitNow / FPX / Open Finance Webhook → Firebase
+
+#### `functions/src/webhooks/paynetWebhook.ts`
+Handles incoming webhooks from either a **Malaysian Payment Gateway / TPA (DuitNow QR / FPX)** or a **consented Open Finance aggregator** (Malaysia/UK/US). Uses **HMAC-SHA256 verification** (`timingSafeEqual`) + **idempotency** inside a Firestore transaction so retries never duplicate records.
+
+```typescript
+import * as crypto from 'crypto';
+import { onRequest } from 'firebase-functions/v2/https';
+import { defineSecret } from 'firebase-functions/params';
+import { getFirestore, Timestamp } from 'firebase-admin/firestore';
+import { ingestAndLinkTransaction } from '../parsers/paynetTrailParser';
+
+const PAYNET_WEBHOOK_SECRET = defineSecret('PAYNET_WEBHOOK_SECRET');
+
+function verifyHmacSignature(rawBody: Buffer, signatureHeader: string | undefined, secret: string): boolean {
+  if (!signatureHeader) return false;
+  const expected = crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
+  const provided = signatureHeader.replace(/^sha256=/, '').trim();
+
+  const expectedBuf = Buffer.from(expected, 'utf8');
+  const providedBuf = Buffer.from(provided, 'utf8');
+  if (expectedBuf.length !== providedBuf.length) return false;
+
+  return crypto.timingSafeEqual(expectedBuf, providedBuf);
+}
+
+export const paynetActivityWebhook = onRequest(
+  { region: 'asia-southeast1', secrets: [PAYNET_WEBHOOK_SECRET] },
+  async (req, res) => {
+    if (req.method !== 'POST') {
+      res.status(405).send('Method Not Allowed');
+      return;
+    }
+
+    const secret = PAYNET_WEBHOOK_SECRET.value();
+    const signature = req.header('x-webhook-signature');
+
+    if (!verifyHmacSignature(req.rawBody, signature, secret)) {
+      res.status(401).json({ error: 'Invalid signature' });
+      return;
+    }
+
+    const event = req.body as {
+      eventId: string;
+      eventType: 'bank_feed.transaction' | 'payment.fpx_settled' | 'payment.duitnow_settled';
+      caseId: string;
+      accountEntityId: string;
+      direction: 'debit' | 'credit';
+      amount: number;
+      currency: string;
+      timestampIso: string;
+      rail: 'DuitNow' | 'FPX' | 'IBG' | 'SWIFT';
+      paynetRefId?: string;
+      counterpartyName: string;
+      description: string;
+    };
+
+    if (!event?.eventId || !event?.caseId) {
+      res.status(400).json({ error: 'Missing required fields' });
+      return;
+    }
+
+    const db = getFirestore();
+    const idempotencyRef = db.collection('webhookEvents').doc(event.eventId);
+
+    // 1. Idempotency guard against duplicate webhook deliveries
+    const alreadyProcessed = await db.runTransaction(async (t) => {
+      const snap = await t.get(idempotencyRef);
+      if (snap.exists) return true;
+      t.set(idempotencyRef, {
+        eventType: event.eventType,
+        caseId: event.caseId,
+        receivedAt: Timestamp.now(),
+      });
+      return false;
+    });
+
+    if (alreadyProcessed) {
+      res.status(200).json({ status: 'duplicate_ignored' });
+      return;
+    }
+
+    // 2. Ingest into investigation trail & auto-link PayNet references across banks
+    const result = await ingestAndLinkTransaction({
+      caseId: event.caseId,
+      accountEntityId: event.accountEntityId,
+      direction: event.direction,
+      amount: event.amount,
+      currency: event.currency || 'MYR',
+      txTimestamp: Timestamp.fromDate(new Date(event.timestampIso)),
+      rail: event.rail,
+      paynetRefId: event.paynetRefId,
+      counterpartyNameRaw: event.counterpartyName,
+      descriptionRaw: event.description,
+      evidenceRef: {
+        evidenceId: event.eventId,
+        sourceType:
+          event.eventType === 'bank_feed.transaction'
+            ? 'open_finance_feed'
+            : 'paynet_gateway_webhook',
+        externalRefId: event.paynetRefId ?? event.eventId,
+      },
+    });
+
+    res.status(200).json({
+      status: 'processed',
+      txId: result.txId,
+      matchedPairTxId: result.matchedPairTxId ?? null,
+    });
+  }
+);
+```
+
+#### `functions/src/index.ts`
+```typescript
+import { initializeApp } from 'firebase-admin/app';
+
+initializeApp();
+
+export { paynetActivityWebhook } from './webhooks/paynetWebhook';
+```
+
+---
+
+### Setup & Next Steps Checklist
+
+1. **Region & Compliance:** Notice `region: 'asia-southeast1'` (Singapore—closest GCP/Firebase region to Malaysia for low latency and regional data residency).
+2. **Store the webhook secret safely:**
+   ```bash
+   firebase functions:secrets:set PAYNET_WEBHOOK_SECRET
+   ```
+3. **PDF Bank Statement OCR Trigger:** Right now `ingestAndLinkTransaction` is ready to receive structured rows. If you want, I can add a **Firebase Storage trigger (`onObjectFinalized`)** next that watches `cases/{caseId}/evidence/*.pdf`, runs Google Document AI / Gemini structured extraction on Maybank/CIMB/UK/US PDFs, hashes the PDF (`sha256`) for court chain-of-custody, and pipes every row directly into `ingestAndLinkTransaction`. Let me know if you want that piece next!

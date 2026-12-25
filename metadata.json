@@ -1,0 +1,6 @@
+{
+  "name": "Archon Forensic Intelligence Platform",
+  "description": "Evidence-first corporate investigation and cross-border entity graph platform for Swiss, Cayman, and Malaysian corporate structures.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

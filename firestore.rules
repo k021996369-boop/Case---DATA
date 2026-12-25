@@ -1,0 +1,241 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // === Hardened Global Primitives (Phase 3) ===
+    function isValidId(id) {
+      return id is string
+        && id.size() > 0
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwnerResource() {
+      return isSignedIn() && existing().ownerId == request.auth.uid;
+    }
+
+    // === Validation Blueprints (Pillar 2 — synced with firebase-blueprint.json) ===
+    function isValidEvidenceArchive(data) {
+      return data.keys().hasAll([
+          'ownerId', 'title', 'sourceUrl', 'jurisdiction', 'documentType',
+          'evidenceTier', 'legalAccessTier', 'archiveFormat', 'capturedExcerpt',
+          'sha256Digest', 'pdfFilename', 'notes', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'title', 'sourceUrl', 'jurisdiction', 'documentType',
+          'evidenceTier', 'legalAccessTier', 'archiveFormat', 'capturedExcerpt',
+          'sha256Digest', 'pdfFilename', 'notes', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.sourceUrl is string && data.sourceUrl.size() <= 2000
+        && data.sourceUrl.matches('^(https?://.*|)$')
+        && data.jurisdiction in ['CH', 'KY', 'MY', 'MY-SBH', 'MY-SWK', 'MY-LBN', 'SG', 'UK', 'US', 'US-NY', 'GB', 'GLOBAL']
+        && data.documentType in [
+          'WEBPAGE_ARCHIVE', 'CERTIFIED_EXTRACT', 'SHAB_XML', 'BANK_KYC_FORM_A',
+          'SSM_E_INFO', 'CAYMAN_CERT_OF_GOOD_STANDING', 'SWIFT_MT103',
+          'HIGH_COURT_INJUNCTION', 'LHDN_TAX_ASSESSMENT', 'GOVERNMENT_GAZETTE',
+          'CIVIL_REGISTRY_CERTIFICATE', 'SAVED_PDF_METADATA'
+        ]
+        && data.evidenceTier in [
+          'T1_OFFICIAL_REGISTRY', 'T2_THIRD_PARTY_PRIMARY',
+          'T3_SECONDARY_OPEN_SOURCE', 'T4_UNCORROBORATED'
+        ]
+        && data.legalAccessTier in [
+          'PUBLIC_OPEN', 'BULK_LEAK_ARCHIVE',
+          'REGULATED_LEGITIMATE_INTEREST', 'CLOSED_STATUTORY_WALL'
+        ]
+        && data.archiveFormat in ['WEBPAGE_SNAPSHOT', 'PDF_METADATA', 'BOTH']
+        && data.capturedExcerpt is string && data.capturedExcerpt.size() <= 20000
+        && data.sha256Digest is string && data.sha256Digest.size() == 64
+        && data.sha256Digest.matches('^[a-f0-9]{64}$')
+        && data.pdfFilename is string && data.pdfFilename.size() <= 200
+        && data.notes is string && data.notes.size() <= 4000
+        && data.status in ['ACTIVE', 'SEALED', 'FLAGGED']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCaseIntakeRecord(data) {
+      return data.keys().hasAll([
+          'ownerId', 'nricInput', 'eventYear', 'bankName', 'accountType',
+          'branchOrCity', 'closureDate', 'bankCallSummary', 'closingChequeAmountMyr',
+          'chequeReference', 'policeReportRef', 'bnmTicketRef', 'cimbCaseRef',
+          'statementObtained', 'userNotes', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'nricInput', 'eventYear', 'bankName', 'accountType',
+          'branchOrCity', 'closureDate', 'bankCallSummary', 'closingChequeAmountMyr',
+          'chequeReference', 'policeReportRef', 'bnmTicketRef', 'cimbCaseRef',
+          'statementObtained', 'userNotes', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId == request.auth.uid
+        && data.nricInput is string && data.nricInput.size() <= 32
+        && data.nricInput.matches('^[0-9\\-\\s]*$')
+        && data.eventYear is string && data.eventYear.size() <= 10
+        && data.bankName is string && data.bankName.size() <= 120
+        && data.accountType is string && data.accountType.size() <= 120
+        && data.branchOrCity is string && data.branchOrCity.size() <= 160
+        && data.closureDate is string && data.closureDate.size() <= 40
+        && data.bankCallSummary is string && data.bankCallSummary.size() <= 2000
+        && data.closingChequeAmountMyr is string && data.closingChequeAmountMyr.size() <= 32
+        && data.chequeReference is string && data.chequeReference.size() <= 80
+        && data.policeReportRef is string && data.policeReportRef.size() <= 80
+        && data.bnmTicketRef is string && data.bnmTicketRef.size() <= 80
+        && data.cimbCaseRef is string && data.cimbCaseRef.size() <= 80
+        && data.statementObtained is bool
+        && data.userNotes is string && data.userNotes.size() <= 4000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChecklistItem(data) {
+      return data.keys().hasAll([
+          'ownerId', 'stepKey', 'title', 'phase', 'completed',
+          'googleTaskId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'stepKey', 'title', 'phase', 'completed',
+          'googleTaskId', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId == request.auth.uid
+        && data.stepKey is string && data.stepKey.size() >= 1 && data.stepKey.size() <= 80
+        && data.stepKey.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.phase in ['MY_BANK_RECORDS', 'MY_ESCALATION', 'MY_IDENTITY_CHECK', 'CROSS_BORDER_LEGAL']
+        && data.completed is bool
+        && data.googleTaskId is string && data.googleTaskId.size() <= 200
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // === Collection 1: /evidenceArchives/{archiveId} ===
+    match /evidenceArchives/{archiveId} {
+      allow get: if isSignedIn() && isValidId(archiveId) && isOwnerResource();
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(archiveId)
+        && isValidEvidenceArchive(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && incoming().status in ['ACTIVE', 'FLAGGED'];
+
+      // Terminal State Lock: SEALED evidence cannot be modified
+      allow update: if isVerifiedUser()
+        && isValidId(archiveId)
+        && isValidEvidenceArchive(incoming())
+        && existing().ownerId == request.auth.uid
+        && existing().status != 'SEALED'
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().sha256Digest == existing().sha256Digest
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update analyst notes or PDF filename metadata
+          incoming().diff(existing()).affectedKeys().hasOnly(['notes', 'pdfFilename', 'updatedAt'])
+          // Action: Transition status (ACTIVE/FLAGGED -> SEALED or FLAGGED)
+          || (
+            incoming().status in ['ACTIVE', 'FLAGGED', 'SEALED']
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt'])
+          )
+        );
+
+      // Sealed archives are immutable and cannot be deleted via client SDK
+      allow delete: if isVerifiedUser()
+        && isValidId(archiveId)
+        && existing().ownerId == request.auth.uid
+        && existing().status != 'SEALED';
+    }
+
+    // === Collection 2: /caseIntakes/{intakeId} (PII Isolated) ===
+    match /caseIntakes/{intakeId} {
+      allow get: if isSignedIn() && isValidId(intakeId) && isOwnerResource();
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(intakeId)
+        && isValidCaseIntakeRecord(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(intakeId)
+        && isValidCaseIntakeRecord(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'nricInput', 'eventYear', 'bankName', 'accountType', 'branchOrCity',
+            'closureDate', 'bankCallSummary', 'closingChequeAmountMyr',
+            'chequeReference', 'policeReportRef', 'bnmTicketRef', 'cimbCaseRef',
+            'statementObtained', 'userNotes', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(intakeId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    // === Collection 3: /checklistItems/{itemId} ===
+    match /checklistItems/{itemId} {
+      allow get: if isSignedIn() && isValidId(itemId) && isOwnerResource();
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(itemId)
+        && isValidChecklistItem(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(itemId)
+        && isValidChecklistItem(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().stepKey == existing().stepKey
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Toggle completion status
+          incoming().diff(existing()).affectedKeys().hasOnly(['completed', 'updatedAt'])
+          // Action: Link/update Google Tasks ID
+          || incoming().diff(existing()).affectedKeys().hasOnly(['googleTaskId', 'updatedAt'])
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(itemId)
+        && existing().ownerId == request.auth.uid;
+    }
+  }
+}

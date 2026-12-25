@@ -1,0 +1,301 @@
+{
+  "entities": {
+    "EvidenceArchive": {
+      "title": "EvidenceArchive",
+      "description": "Immutable webpage archive and saved-as-PDF evidence metadata snapshot owned by a signed-in investigator. Raw binary PDFs are generated client-side to stay well below the 1 MiB Firestore document cap.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning investigator.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short title describing the archived webpage or record.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "sourceUrl": {
+          "type": "string",
+          "description": "Captured HTTP/HTTPS webpage URL, or empty string for offline text records.",
+          "maxLength": 2000,
+          "pattern": "^(https?://.*|)$"
+        },
+        "jurisdiction": {
+          "type": "string",
+          "description": "Legal jurisdiction tag (includes MY Sabah/Sarawak/Labuan, UK, and US-NY codes).",
+          "enum": ["CH", "KY", "MY", "MY-SBH", "MY-SWK", "MY-LBN", "SG", "UK", "US", "US-NY", "GB", "GLOBAL"]
+        },
+        "documentType": {
+          "type": "string",
+          "description": "Classification of archived evidence.",
+          "enum": [
+            "WEBPAGE_ARCHIVE",
+            "CERTIFIED_EXTRACT",
+            "SHAB_XML",
+            "BANK_KYC_FORM_A",
+            "SSM_E_INFO",
+            "CAYMAN_CERT_OF_GOOD_STANDING",
+            "SWIFT_MT103",
+            "HIGH_COURT_INJUNCTION",
+            "LHDN_TAX_ASSESSMENT",
+            "GOVERNMENT_GAZETTE",
+            "CIVIL_REGISTRY_CERTIFICATE",
+            "SAVED_PDF_METADATA"
+          ]
+        },
+        "evidenceTier": {
+          "type": "string",
+          "description": "Probative evidence hierarchy tier.",
+          "enum": [
+            "T1_OFFICIAL_REGISTRY",
+            "T2_THIRD_PARTY_PRIMARY",
+            "T3_SECONDARY_OPEN_SOURCE",
+            "T4_UNCORROBORATED"
+          ]
+        },
+        "legalAccessTier": {
+          "type": "string",
+          "description": "Access classification per statutory ceilings.",
+          "enum": [
+            "PUBLIC_OPEN",
+            "BULK_LEAK_ARCHIVE",
+            "REGULATED_LEGITIMATE_INTEREST",
+            "CLOSED_STATUTORY_WALL"
+          ]
+        },
+        "archiveFormat": {
+          "type": "string",
+          "description": "Whether stored as a webpage text snapshot, saved-PDF record metadata, or both.",
+          "enum": ["WEBPAGE_SNAPSHOT", "PDF_METADATA", "BOTH"]
+        },
+        "capturedExcerpt": {
+          "type": "string",
+          "description": "Bounded plain-text or sanitized webpage excerpt (max 20,000 chars).",
+          "maxLength": 20000
+        },
+        "sha256Digest": {
+          "type": "string",
+          "description": "Lowercase hex SHA-256 chain-of-custody digest.",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "pdfFilename": {
+          "type": "string",
+          "description": "Generated client-side PDF archive filename.",
+          "maxLength": 200
+        },
+        "notes": {
+          "type": "string",
+          "description": "Analyst notes and verification caveats.",
+          "maxLength": 4000
+        },
+        "status": {
+          "type": "string",
+          "description": "Lifecycle status. SEALED locks the record from further edits or deletion.",
+          "enum": ["ACTIVE", "SEALED", "FLAGGED"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the archive record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the archive record was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "sourceUrl",
+        "jurisdiction",
+        "documentType",
+        "evidenceTier",
+        "legalAccessTier",
+        "archiveFormat",
+        "capturedExcerpt",
+        "sha256Digest",
+        "pdfFilename",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CaseIntakeRecord": {
+      "title": "CaseIntakeRecord",
+      "description": "Sensitive user-supplied personal case intake record (e.g. 2017 CIMB savings closure notes). Strictly isolated to the owning user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nricInput": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[0-9\\-\\s]*$"
+        },
+        "eventYear": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "bankName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "accountType": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "branchOrCity": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "closureDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "bankCallSummary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "closingChequeAmountMyr": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "chequeReference": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "policeReportRef": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "bnmTicketRef": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "cimbCaseRef": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "statementObtained": {
+          "type": "boolean"
+        },
+        "userNotes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "nricInput",
+        "eventYear",
+        "bankName",
+        "accountType",
+        "branchOrCity",
+        "closureDate",
+        "bankCallSummary",
+        "closingChequeAmountMyr",
+        "chequeReference",
+        "policeReportRef",
+        "bnmTicketRef",
+        "cimbCaseRef",
+        "statementObtained",
+        "userNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ResolutionChecklistItem": {
+      "title": "ResolutionChecklistItem",
+      "description": "Cross-device synced progress item for the 4-phase legal verification checklist, optionally linked to a Google Tasks ID.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "stepKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "phase": {
+          "type": "string",
+          "enum": ["MY_BANK_RECORDS", "MY_ESCALATION", "MY_IDENTITY_CHECK", "CROSS_BORDER_LEGAL"]
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "googleTaskId": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "stepKey",
+        "title",
+        "phase",
+        "completed",
+        "googleTaskId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/evidenceArchives/{archiveId}": {
+      "schema": {
+        "$ref": "#/entities/EvidenceArchive"
+      },
+      "description": "Per-user webpage archives and saved-PDF snapshot metadata records."
+    },
+    "/caseIntakes/{intakeId}": {
+      "schema": {
+        "$ref": "#/entities/CaseIntakeRecord"
+      },
+      "description": "Per-user personal case intake records containing sensitive identifiers (PII-isolated)."
+    },
+    "/checklistItems/{itemId}": {
+      "schema": {
+        "$ref": "#/entities/ResolutionChecklistItem"
+      },
+      "description": "Per-user synced resolution workflow checklist state linked optionally to Google Tasks IDs."
+    }
+  }
+}

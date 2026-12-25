@@ -1,0 +1,1305 @@
+{
+  "schema_version": "1.0",
+  "audit_date_utc": "2026-12-23",
+  "scope": {
+    "read_only_sources": [
+      "uploads/archon-forensic-dossier-2026-12-21 2.pdf",
+      "uploads/archon-forensic-dossier-2026-12-22.pdf",
+      "uploads/archon-forensic-intelligence-platform-dec-23-2026-5-33-57-am.zip",
+      "output/archon/src/data/caseStudyData.ts",
+      "output/archon/src/types/forensic.ts",
+      "output/archon/src/services/forensicValidators.ts"
+    ],
+    "method": "pdftotext -layout; read-only code inspection; offline hashes/math; no web; ZIP hashed only",
+    "only_written_files": [
+      "output/evidence-audit.md",
+      "output/evidence-register.json"
+    ],
+    "citation_convention": "Physical PDF page 1-based; exact excerpt retains extracted whitespace. Code line 1-based/page null.",
+    "concurrency": "Other work changed data/validators. Later code snapshot references used; initial observations labeled historical. No other work reverted.",
+    "code_snapshot_sha256": {
+      "output/archon/src/data/caseStudyData.ts": "5523a78f0c5ebcebd74e49f108da92c6a1e9376d20b28abe606c5370ea08abaa",
+      "output/archon/src/types/forensic.ts": "811ebc509d1e36e6c3824696270d3786ea38002f1278f9ffa77226dde6a00c47",
+      "output/archon/src/services/forensicValidators.ts": "f591aa536815b583465f2df1e8c7ae19a3c12307581d04f9ad3086cf39f8552a"
+    }
+  },
+  "classification_policy": {
+    "allowed_values": [
+      "user allegation",
+      "report assertion",
+      "primary record",
+      "public-source verified"
+    ],
+    "rule": "Classify supplied source, not its claimed authoritative status. Code claims report assertion; original intake not supplied. Local checks not public-source verification.",
+    "report_assertion_entries": 24,
+    "primary_records_supplied": 0,
+    "public_source_verified_claims": 0,
+    "direct_substantive_user_allegation_records_supplied": 0
+  },
+  "artifacts": [
+    {
+      "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+      "relative_path": "uploads/archon-forensic-dossier-2026-12-21 2.pdf",
+      "size_bytes": 95653,
+      "sha256": "948d4e9fbf15969a7f49a8ea93c006d96c23094798a68f4ac3009887ba2bfd1e",
+      "hash_scope": "exact supplied file bytes",
+      "pages": 4
+    },
+    {
+      "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+      "relative_path": "uploads/archon-forensic-dossier-2026-12-22.pdf",
+      "size_bytes": 95628,
+      "sha256": "ce1f6c61ecb33788c72c3b8ece6f586cae76af0b3095f539a365e59bc26d6421",
+      "hash_scope": "exact supplied file bytes",
+      "pages": 4
+    },
+    {
+      "source_filename": "archon-forensic-intelligence-platform-dec-23-2026-5-33-57-am.zip",
+      "relative_path": "uploads/archon-forensic-intelligence-platform-dec-23-2026-5-33-57-am.zip",
+      "size_bytes": 4023362,
+      "sha256": "eb41f5a5c86e70541371df5ab612a684d87ad4fb6ce8228137360f5ff3b79763",
+      "hash_scope": "exact supplied file bytes",
+      "pages": null
+    }
+  ],
+  "pdf_comparison": {
+    "pages_each": 4,
+    "substantive_text_same": true,
+    "differences": [
+      "Generated timestamp",
+      "Printed digest/footer",
+      "Prepared By: Archon Forensic Workspace Analyst versus Kavinath"
+    ],
+    "independent_confirmation": false
+  },
+  "conclusion": {
+    "inheritance": "No supplied primary record establishes estate, entitlement, inherited asset/amount or diversion; unsubstantiated here, not disproved.",
+    "genuine_support": "Report/fixture content and local deterministic checks only, none establishing inheritance.",
+    "criminality": "No inference from identifiers, scores, family exposure or anomalies."
+  },
+  "claims": [
+    {
+      "id": "E01",
+      "claim": "Draft reports are not independent confirmation",
+      "classification": "report assertion",
+      "assessment": "Same substantive narrative in both PDFs; disclaimer admits locally generated drafts, not certified exhibits.",
+      "gaps": [
+        "No executed certification or reproduced originals."
+      ],
+      "primary_records_needed": [
+        "Actual originals, authenticated inventory and signed attestation."
+      ],
+      "flags": [
+        "generated_draft",
+        "not_independent_confirmation"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 1,
+          "exact_excerpt": "This PDF is a structured draft forensic dossier generated from local workspace records, deterministic checks, and user-archived items."
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 1,
+          "exact_excerpt": "This PDF is a structured draft forensic dossier generated from local workspace records, deterministic checks, and user-archived items."
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 1,
+          "exact_excerpt": "a certified court exhibit or government filing."
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 1,
+          "exact_excerpt": "a certified court exhibit or government filing."
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "claim": "Catalog does not authenticate 12 documents",
+      "classification": "report assertion",
+      "assessment": "Titles and hash strings do not establish possession/authentication. ZIP hashed only, not extracted or compared.",
+      "gaps": [
+        "No original bank/JPN/court/registry/gazette pages in these PDFs."
+      ],
+      "primary_records_needed": [
+        "Each actual source file, issuer/acquisition record and fresh byte hash."
+      ],
+      "flags": [],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 1,
+          "exact_excerpt": "12 workspace docs + 0 cloud webpage archives cataloged with"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 1,
+          "exact_excerpt": "12 workspace docs + 0 cloud webpage archives cataloged with"
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "claim": "Geneva negative search",
+      "classification": "report assertion",
+      "assessment": "Unverified report/seed assertion, not official non-existence or misconduct.",
+      "gaps": [
+        "No query response, variants/scope or certificate."
+      ],
+      "primary_records_needed": [
+        "Complete dated Zefix/cantonal results and official scoped negative attestation."
+      ],
+      "flags": [
+        "unverified_negative_search"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 1,
+          "exact_excerpt": "No Zefix or Geneva RC record located;"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 1,
+          "exact_excerpt": "No Zefix or Geneva RC record located;"
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "Broad web and direct queries against Swiss Cantonal Registries (Geneva RC) and Zefix confirm zero verified corporate listing.",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "claim": "Corporate UID/history contradiction and conflation",
+      "classification": "report assertion",
+      "assessment": "Page 1 uses Arkion CHE-101.693.512, voluntary erasure February 2025; fixtures use CHE-108.628.918, judicial dissolution 2019. Seed also merges Trustees CHE-110.050.632. Distinguish each identity.",
+      "gaps": [
+        "No underlying separate certified histories or UK/HK/US filings/links."
+      ],
+      "primary_records_needed": [
+        "Separate official exact-UID/CRN/BRN/CIK records and original SHAB notices."
+      ],
+      "flags": [
+        "contradiction",
+        "entity_conflation"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 1,
+          "exact_excerpt": "CHE-101.693.512"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 1,
+          "exact_excerpt": "CHE-101.693.512"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 1,
+          "exact_excerpt": "ERASED (3 Feb 2025)"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 1,
+          "exact_excerpt": "ERASED (3 Feb 2025)"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 1,
+          "exact_excerpt": "Members' Voluntary Liquidation — NOT court-ordered"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 1,
+          "exact_excerpt": "Members' Voluntary Liquidation — NOT court-ordered"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "SHAB-2019-0204-0988 (2019-02-04) · UID CHE-108.628.918 [Case Fixture]"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "SHAB-2019-0204-0988 (2019-02-04) · UID CHE-108.628.918 [Case Fixture]"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "Par jugement du Tribunal de première instance du 18.01.2019, la société a été dissoute d'office conformément à l'art. 731b CO."
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "Par jugement du Tribunal de première instance du 18.01.2019, la société a été dissoute d'office conformément à l'art. 731b CO."
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "name: 'Arkion SA (radiée) / Arkion Trustees SA (en liquidation)',",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "claim": "Ten gazette schedule entries are fixtures",
+      "classification": "report assertion",
+      "assessment": "All five MY and five CH schedule entries are Case Fixture, not independently verified gazettes. Official titles/excerpts do not change that.",
+      "gaps": [
+        "No official issue scans/XML or authenticated publication IDs."
+      ],
+      "primary_records_needed": [
+        "Official original issues/notices with page, appointee/entity and issuer matching."
+      ],
+      "flags": [
+        "explicit_fixture",
+        "synthetic_evidence"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 1,
+          "exact_excerpt": "5 Malaysian Warta Kerajaan entries and 5 Swiss SHAB entries"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 1,
+          "exact_excerpt": "5 Malaysian Warta Kerajaan entries and 5 Swiss SHAB entries"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 2,
+          "exact_excerpt": "SHAB-1999-0412-0081 (1999-04-12) · UID CHE-108.628.918 [Case Fixture]"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 2,
+          "exact_excerpt": "SHAB-1999-0412-0081 (1999-04-12) · UID CHE-108.628.918 [Case Fixture]"
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "claim": "Ministerial and port appointments",
+      "classification": "report assertion",
+      "assessment": "Fixture quotations do not prove officeholding or parental identity, and officeholding would not prove inherited wealth.",
+      "gaps": [
+        "No authentic appointment issues or identity link."
+      ],
+      "primary_records_needed": [
+        "Original Sel. G.N. 182/2008, 214/2010 and P.U. (B) 290/2013, 412/2015; authenticated appointee identity."
+      ],
+      "flags": [
+        "unsupported_identity",
+        "not_inheritance_evidence"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 2,
+          "exact_excerpt": "D.Y.M.M. Sultan telah memperkenankan pelantikan Y.B. Dato' Seri Dr. K. Ganesam sebagai Ahli Majlis Mesyuarat Kerajaan"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 2,
+          "exact_excerpt": "D.Y.M.M. Sultan telah memperkenankan pelantikan Y.B. Dato' Seri Dr. K. Ganesam sebagai Ahli Majlis Mesyuarat Kerajaan"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 2,
+          "exact_excerpt": "melantik Dato' Seri Dr. K. Ganesam sebagai Pengerusi Lembaga Pelabuhan bagi"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 2,
+          "exact_excerpt": "melantik Dato' Seri Dr. K. Ganesam sebagai Pengerusi Lembaga Pelabuhan bagi"
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "claim": "Deed poll and identity overlay",
+      "classification": "report assertion",
+      "assessment": "Purported deed poll is Case Fixture with embedded forensic commentary. Profile heading Primary Record is not JPN certification. No identity merger is justified.",
+      "gaps": [
+        "No executed deed, JPN birth/identity record, passport or original onboarding dossier."
+      ],
+      "primary_records_needed": [
+        "Executed deed poll, actual official notice, authorized JPN history and original bank onboarding."
+      ],
+      "flags": [
+        "explicit_fixture",
+        "unsupported_identity"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 2,
+          "exact_excerpt": "P.U. (B) 512/2018 (2018-04-10) · National Registration Act 1959 (Act 78) & Kaedah-Kaedah Mahkamah 2012 [Case Fixture]"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 2,
+          "exact_excerpt": "P.U. (B) 512/2018 (2018-04-10) · National Registration Act 1959 (Act 78) & Kaedah-Kaedah Mahkamah 2012 [Case Fixture]"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 2,
+          "exact_excerpt": "FORENSIK: Penukaran nama ini TIDAK MENGUBAH tarikh lahir rasmi 14 Oktober 1989 mahupun nombor K/P di dalam daftar JPN."
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 2,
+          "exact_excerpt": "FORENSIK: Penukaran nama ini TIDAK MENGUBAH tarikh lahir rasmi 14 Oktober 1989 mahupun nombor K/P di dalam daftar JPN."
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "JPN Certified Birth Certificate B-771928-89"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "JPN Certified Birth Certificate B-771928-89"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "891014-14-5231"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "891014-14-5231"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "Claimed 960906-14-XXXX / Offshore KYC Dossier Profile"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "Claimed 960906-14-XXXX / Offshore KYC Dossier Profile"
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "claim": "User-attributed intake NRIC is not fixture identity",
+      "classification": "report assertion",
+      "assessment": "Report distinguishes intake 960906-08-5839/code 08 from fixture code 14. Original intake not supplied. Syntax, state codes and name similarity prove neither identity nor criminality/parentage/inheritance.",
+      "gaps": [
+        "No signed intake or authorized JPN/bank response. Never assign fixture to current user by name."
+      ],
+      "primary_records_needed": [
+        "Original intake and authenticated records for correct individual."
+      ],
+      "flags": [
+        "attributed_user_allegation",
+        "do_not_merge",
+        "identifier_not_criminality"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "Separate user-supplied intake NRIC 960906-08-5839 carries Malaysian state code 08 (Perak), distinct from demo fixture code 14 (W.P. Kuala Lumpur)."
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "Separate user-supplied intake NRIC 960906-08-5839 carries Malaysian state code 08 (Perak), distinct from demo fixture code 14 (W.P. Kuala Lumpur)."
+        }
+      ],
+      "asserted_origin": "user allegation attributed by report; original not supplied"
+    },
+    {
+      "id": "E09",
+      "claim": "DOB/name math and age errors",
+      "classification": "report assertion",
+      "assessment": "DOB interval independently confirms 2,519 days, 6y10m23d. Distance 1 Ganesam/Ganesan and distance 2 Ganesam/Ganeshan use different pairs; seeded phonetic-divergence conflicts with G525 match. At claimed inquiry 14 August 2023 ages are 33/26, not seeded 34/27. A child may have an officeholding parent; no inheritance impossibility follows.",
+      "gaps": [
+        "Underlying identities unauthenticated; no career/wealth record supports evasion inference."
+      ],
+      "primary_records_needed": [
+        "Authenticated DOB/identity, exact event dates and actual conduct evidence."
+      ],
+      "flags": [
+        "math_only",
+        "phonetic_contradiction",
+        "age_error"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "6 Years, 10 Months, 23 Days (2519 days)"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "6 Years, 10 Months, 23 Days (2519 days)"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "Edit distance 1 | Soundex G525 (Phonetic Identical Match)"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "Edit distance 1 | Soundex G525 (Phonetic Identical Match)"
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "(Edit distance 2, phonetic divergence).",
+          "line": 114
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "(Levenshtein distance 2; Soundex phonetic match G525).",
+          "line": 1411
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "maccInquiry2023: 34",
+          "line": 1428
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "maccInquiry2023: 27",
+          "line": 1444
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "claim": "Parentage and MACC/JPN biometric claims",
+      "classification": "report assertion",
+      "assessment": "Seeded parentage/biometric statements are not agency records. Later exports quarantine them and set paternity false, meaning not established, not disproved.",
+      "gaps": [
+        "No birth extract, biometric report, custody or certified amendment/court history."
+      ],
+      "primary_records_needed": [
+        "Authorized birth/parentage records, authenticated MACC/JPN comparison and JPN/court history."
+      ],
+      "flags": [
+        "unsupported_identity",
+        "unsupported_agency_confirmation"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 4,
+          "exact_excerpt": "Jabatan Pendaftaran Negara (JPN) Birth Extract: B-771928-89"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 4,
+          "exact_excerpt": "Jabatan Pendaftaran Negara (JPN) Birth Extract: B-771928-89"
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "mother as Datin Seri V. Shanti.'",
+          "line": 716
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "Biometric fingerprint matching by the Malaysian Anti-Corruption Commission (MACC) and JPN confirmed that the physical individual claiming identity as Kavinath Ganesan (DOB: 06-09-1996) is biometrically identical to KAVINATH A/L GANESAM (DOB: 14-10-1989, NRIC: 891014-14-5231). No statutory court order under the Births and Deaths Registration Act 1957 was ever granted to amend the birthdate.",
+          "line": 1459
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "claim": "IBAN, Saturday and citation checks",
+      "classification": "report assertion",
+      "assessment": "Literal IBAN length 21 and MOD-97 remainder 31 independently confirm checksum failure, not account/holder identity or forgery. Validator exits alpha-tail before MOD-97; numeric-only Swiss-tail premise not official-specification-verified here. 14 October 2017 was Saturday, not proof signing impossible. Legal citations unverified; CDB 20 applied to 2017 needs contemporaneous review.",
+      "gaps": [
+        "No authenticated bank coordinates/Form A, execution record or applicable legal/specification texts."
+      ],
+      "primary_records_needed": [
+        "Original bank-issued Form A/account details, execution/processing records and 2017-applicable rules/specification."
+      ],
+      "flags": [
+        "math_only",
+        "validator_report_mismatch",
+        "unsupported_forgery_inference"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "CH9300767000USD000001"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "CH9300767000USD000001"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "IBAN_MOD97_FAIL"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "IBAN_MOD97_FAIL"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "Saturday execution date; Swiss private banks and notaries are closed."
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "Saturday execution date; Swiss private banks and notaries are closed."
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "AMLA Art. 9 governs MROS reporting duty, not Form A KYC declaration (CDB 20 Art. 27)."
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "AMLA Art. 9 governs MROS reporting duty, not Form A KYC declaration (CDB 20 Art. 27)."
+        },
+        {
+          "source_filename": "output/archon/src/services/forensicValidators.ts",
+          "page": null,
+          "exact_excerpt": "ruleId: 'IBAN_CH_ILLEGAL_ALPHA',",
+          "line": 146
+        },
+        {
+          "source_filename": "output/archon/src/services/forensicValidators.ts",
+          "page": null,
+          "exact_excerpt": "ruleId: 'IBAN_MOD97_FAIL',",
+          "line": 199
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "claim": "Trust-role overlap implies collapse",
+      "classification": "report assertion",
+      "assessment": "Matching asserted settlor/protector/beneficiary names does not establish a trust, sham/collapse or asset ownership; deed powers and governing-law determination required.",
+      "gaps": [
+        "No executed deed/amendments, trustee acceptance or asset/distribution schedule."
+      ],
+      "primary_records_needed": [
+        "Original trust deed, actual powers, trustee/beneficiary accounts, title records and jurisdiction-specific legal assessment/order."
+      ],
+      "flags": [
+        "unsupported_legal_conclusion"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "Same party named as Settlor, Protector, and Sole Beneficiary."
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "Same party named as Settlor, Protector, and Sole Beneficiary."
+        },
+        {
+          "source_filename": "output/archon/src/services/forensicValidators.ts",
+          "page": null,
+          "exact_excerpt": "rendering trust assets direct property of the settlor subject to creditor and judicial attachment.",
+          "line": 671
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "claim": "USD 12.75m gap and claimed loan",
+      "classification": "report assertion",
+      "assessment": "14.20m minus 1.45m is 12.75m arithmetic only. No primary bank inputs/common period. App separately reuses 12.75m as purported loan. Neither means missing/stolen inheritance.",
+      "gaps": [
+        "No full statements, scope/date reconciliation, transfer authentication or loan agreement."
+      ],
+      "primary_records_needed": [
+        "Authenticated bank statement series/transfers and reconciliation; original loan."
+      ],
+      "flags": [
+        "unsupported_amount",
+        "arithmetic_not_funds_proof"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "Only USD 1,450,000 has a fixture MT103 entry; USD 12,750,000 lacks corroborating"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "Only USD 1,450,000 has a fixture MT103 entry; USD 12,750,000 lacks corroborating"
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "declaredAmount: 12750000,",
+          "line": 1242
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "claim": "USD 1.45m fixture MT103 promoted to T2",
+      "classification": "report assertion",
+      "assessment": "PDF calls it fixture, while p.4/seeded app call it authenticated/approved. Field snippet alone supplies no cryptographic authentication. Seed dates 12 March 2019, not necessarily 2018 incorporation funding. Current export quarantine adds no authentication.",
+      "gaps": [
+        "No original authenticated message, sender/receiver statements or equity subscription."
+      ],
+      "primary_records_needed": [
+        "Bank-authenticated SWIFT/transaction confirmation, statements and subscription documents."
+      ],
+      "flags": [
+        "fixture_promoted_to_primary",
+        "unsupported_amount"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 4,
+          "exact_excerpt": "SWIFT MT103 Inward Telegraphic Transfer Confirmation"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 4,
+          "exact_excerpt": "SWIFT MT103 Inward Telegraphic Transfer Confirmation"
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": ":20:TRF-2019-0312-99182 :32A:190312USD1450000, :50K:/KY329841 APEX MERIDIAN CAPITAL :59:/21417500045678 CRESTLINE VENTURES",
+          "line": 1010
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "VALID_FORMAT: Field 20, 32A, 50K and 59 authentic cryptographic checksums",
+          "line": 685
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "claim": "Court order and USD 4.8m freeze",
+      "classification": "report assertion",
+      "assessment": "Title/seed narrative is not certified order. Even genuine interim freeze/inquiry does not prove guilt, source, ownership or inheritance.",
+      "gaps": [
+        "No sealed full order, schedules, pleadings, docket response or final findings."
+      ],
+      "primary_records_needed": [
+        "Certified order/history, schedules and actual adjudicated findings if any."
+      ],
+      "flags": [
+        "unsupported_court_assertion",
+        "not_guilt_evidence"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 4,
+          "exact_excerpt": "High Court of Malaya Order: WA-24NCC-412-08/2023"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 4,
+          "exact_excerpt": "High Court of Malaya Order: WA-24NCC-412-08/2023"
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "label: 'Interim Mareva Asset Freeze',",
+          "line": 481
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "value: 4800000,",
+          "line": 483
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "claim": "Confirmed PEP/RCA/crime screening",
+      "classification": "report assertion",
+      "assessment": "Scores/IDs/labels are report/seed claims, not provider responses or crime findings. Current exports set scores zero, fixture IDs and UNDER_REVIEW: zero is not clearance. Family exposure does not explain wealth without tracing.",
+      "gaps": [
+        "No dated provider listing, match dossier, office/relationship/agency evidence."
+      ],
+      "primary_records_needed": [
+        "Actual provider exports, primary office/relationship records, authentic agency/court findings."
+      ],
+      "flags": [
+        "synthetic_screening",
+        "identifier_not_criminality"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "my-pep-ganesam-rca-4912"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "my-pep-ganesam-rca-4912"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "my-pep-faiz-razak-812"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "my-pep-faiz-razak-812"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "ch-seco-arkion-918"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "ch-seco-arkion-918"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 3,
+          "exact_excerpt": "Paternal linkage to senior politically exposed person explains asset accumulation and"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 3,
+          "exact_excerpt": "Paternal linkage to senior politically exposed person explains asset accumulation and"
+        },
+        {
+          "source_filename": "output/archon/src/types/forensic.ts",
+          "page": null,
+          "exact_excerpt": "officialListingUrl?: string;",
+          "line": 194
+        }
+      ]
+    },
+    {
+      "id": "E17",
+      "claim": "Corporate matches and ownership",
+      "classification": "report assertion",
+      "assessment": "60/40 equity split and 100% trust holding are model assertions, not shareholder/BO evidence. Some seed references to CORIS/ICIJ/license/SEC sources are absent from 12-document catalog.",
+      "gaps": [
+        "No actual registry/license/leak records, shareholders or nominee mandate."
+      ],
+      "primary_records_needed": [
+        "Dated SSM/CORIS/SEC/license originals, original leak node/source/date, shareholder registers and nominee/BO instruments."
+      ],
+      "flags": [
+        "unsupported_registry_match",
+        "missing_source_record"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 4,
+          "exact_excerpt": "SSM Malaysia Corporate Profile: Crestline Ventures Sdn Bhd"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 4,
+          "exact_excerpt": "SSM Malaysia Corporate Profile: Crestline Ventures Sdn Bhd"
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "label: '60% Foreign Direct Investment',",
+          "line": 390
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "label: '100% Registered Holding',",
+          "line": 367
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "sourceDocumentIds: ['doc:icij-offshore-node-apex', 'doc:coris-cayman-cert'],",
+          "line": 156
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "claim": "Hash provenance defects",
+      "classification": "report assertion",
+      "assessment": "Eight full seed hashes match trivial sample strings exactly. Strong synthetic/placeholder indicator, not hashes demonstrated from named multi-kilobyte originals. Swiss shab-SHAB- prefixes are not hex hashes. Repetitive JPN/gazette hashes unauthenticated; no known-preimage claim for those. Current exports clear hashes.",
+      "gaps": [
+        "No originals to rehash or actual custody records."
+      ],
+      "primary_records_needed": [
+        "Original files, acquisition/custody history and fresh byte hashes."
+      ],
+      "flags": [
+        "synthetic_hash_provenance",
+        "non_hash_identifier"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 2,
+          "exact_excerpt": "SHA-256 (Prefix)"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 2,
+          "exact_excerpt": "SHA-256 (Prefix)"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 2,
+          "exact_excerpt": "shab-SHAB-1999-0.."
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 2,
+          "exact_excerpt": "shab-SHAB-1999-0.."
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "chainOfCustodySha256: '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08',",
+          "line": 616
+        }
+      ]
+    },
+    {
+      "id": "E19",
+      "claim": "Printed versus measured PDF digests",
+      "classification": "report assertion",
+      "assessment": "Embedded full digests differ from independently measured whole-PDF hashes. May hash an unspecified payload; mismatch alone not tampering.",
+      "gaps": [
+        "No hash-input definition or signed manifest."
+      ],
+      "primary_records_needed": [
+        "Manifest defining exactly what was hashed; actual byte digest/signature."
+      ],
+      "flags": [
+        "digest_scope_unknown"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 4,
+          "exact_excerpt": "Report SHA-256 Digest:"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 4,
+          "exact_excerpt": "Report SHA-256 Digest:"
+        }
+      ]
+    },
+    {
+      "id": "E20",
+      "claim": "2017 CIMB closure and missing amount",
+      "classification": "report assertion",
+      "assessment": "Report recommends closure dossier; no closure/cheque/amount supplied. Intake type is schema, not actual event record.",
+      "gaps": [
+        "No opening/closure instruction, signature mandate, statements, cheque or bank reply/estate link."
+      ],
+      "primary_records_needed": [
+        "Certified CIMB full forms/mandates/statements, closing cheque/clearing trail and correspondence."
+      ],
+      "flags": [
+        "intake_schema_not_evidence",
+        "amount_not_supplied"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 4,
+          "exact_excerpt": "Confirm nominee BO disclosure and obtain certified 2017 CIMB savings"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 4,
+          "exact_excerpt": "Confirm nominee BO disclosure and obtain certified 2017 CIMB savings"
+        },
+        {
+          "source_filename": "output/archon/src/types/forensic.ts",
+          "page": null,
+          "exact_excerpt": "closingChequeAmountMyr: string;",
+          "line": 403
+        },
+        {
+          "source_filename": "output/archon/src/types/forensic.ts",
+          "page": null,
+          "exact_excerpt": "statementObtained: boolean;",
+          "line": 408
+        }
+      ]
+    },
+    {
+      "id": "E21",
+      "claim": "Inheritance / parental estate transfers",
+      "classification": "report assertion",
+      "assessment": "Only seeded narrative mentions parental estate transfers. No death, estate, will, grant, inventory, distribution or traced payment. No primary support for entitlement/inherited amount/diversion; missing substantiation not disproof. FAMILY_INHERITANCE type has no instance among four seeded source-of-funds records.",
+      "gaps": [
+        "No decedent/death/jurisdiction, executor, beneficiary basis or chain of title/payment."
+      ],
+      "primary_records_needed": [
+        "Death certificate; will/codicils/intestacy determination; probate/administration grant and docket; beneficiary/kinship proof; estate accounts/inventory and traced bank/title/trust distributions."
+      ],
+      "flags": [
+        "inheritance_unsubstantiated",
+        "narrative_not_record"
+      ],
+      "source_references": [
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "completely detaching the USD 14.2M fund origin from Malaysian public procurement contracts and parental estate transfers.",
+          "line": 1458
+        },
+        {
+          "source_filename": "output/archon/src/types/forensic.ts",
+          "page": null,
+          "exact_excerpt": "'FAMILY_INHERITANCE'",
+          "line": 208
+        }
+      ]
+    },
+    {
+      "id": "E22",
+      "claim": "Additional unsupported amounts",
+      "classification": "report assertion",
+      "assessment": "EUR 25m capital, MYR 2.5m Crestline capital, CHF 100k Arkion capital, MYR 5m family equity and USD 19m declaration lack primary support. Do not aggregate currencies, stocks, flows and freeze ceilings into inherited wealth.",
+      "gaps": [
+        "No capital/valuation/declaration originals or estate linkage."
+      ],
+      "primary_records_needed": [
+        "Authenticated filings/valuations/declaration and estate inventory/distribution tracing."
+      ],
+      "flags": [
+        "unsupported_amount"
+      ],
+      "source_references": [
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "declaredCapital: 'EUR 25,000,000 (Purported)',",
+          "line": 51
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "paidUpCapital: 'MYR 2,500,000',",
+          "line": 179
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "declaredAmount: 100000,",
+          "line": 1309
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "equityOrControl: '100% Family Owned (MYR 5,000,000 paid-up equity)',",
+          "line": 1581
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "USD 19,000,000 in foreign asset declarations",
+          "line": 1600
+        }
+      ]
+    },
+    {
+      "id": "E23",
+      "claim": "Concurrent quarantine and validator limits",
+      "classification": "report assertion",
+      "assessment": "Initial read showed fixed 98.4 evasion probability/unconditional political narratives; later concurrent edits replaced them with null/NOT ASSESSED and quarantine exports. These changes add no primary evidence. Types/statuses/fixture graph are not authentication. Remaining date delta uses 30-day borrowing; NRIC day<=31 checks not full calendar validation; IBAN/weekend/trust categorical claims require caution.",
+      "gaps": [
+        "Files changed during audit by other work; no calibrated model/source authentication."
+      ],
+      "primary_records_needed": [
+        "Authenticated originals and independent identity/legal review; version-aware provenance."
+      ],
+      "flags": [
+        "concurrent_changes_observed",
+        "schema_not_authentication"
+      ],
+      "source_references": [
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "UNVERIFIED RESEARCH FIXTURES: No original primary records have been uploaded;",
+          "line": 15
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "chainOfCustodySha256: '',",
+          "line": 1664
+        },
+        {
+          "source_filename": "output/archon/src/services/forensicValidators.ts",
+          "page": null,
+          "exact_excerpt": "pepEvasionProbability: null,",
+          "line": 768
+        },
+        {
+          "source_filename": "output/archon/src/services/forensicValidators.ts",
+          "page": null,
+          "exact_excerpt": "dDiff += 30;",
+          "line": 714
+        },
+        {
+          "source_filename": "output/archon/src/services/forensicValidators.ts",
+          "page": null,
+          "exact_excerpt": "NOT ASSESSED: Political exposure, intent, evasion probability, parentage and inheritance entitlement require independently authenticated records.",
+          "line": 758
+        },
+        {
+          "source_filename": "output/archon/src/services/forensicValidators.ts",
+          "page": null,
+          "exact_excerpt": "mode: 'LOCAL_GRAPH_FIXTURE_ONLY',",
+          "line": 928
+        }
+      ]
+    },
+    {
+      "id": "E24",
+      "claim": "Legal access rules and proposed actions",
+      "classification": "report assertion",
+      "assessment": "Swiss register dates, Cayman BOTA and Malaysian disclosure/legal bases unverified. Proposed/typed statuses are not actual filed/issued records.",
+      "gaps": [
+        "No operative official legal text, application receipt or response."
+      ],
+      "primary_records_needed": [
+        "Applicable official law/access rules confirmed by counsel and actual filings/responses."
+      ],
+      "flags": [
+        "unverified_legal_assertion"
+      ],
+      "source_references": [
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+          "page": 4,
+          "exact_excerpt": "Official certification confirming non-existence of Archon Holdings SA in"
+        },
+        {
+          "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+          "page": 4,
+          "exact_excerpt": "Official certification confirming non-existence of Archon Holdings SA in"
+        },
+        {
+          "source_filename": "output/archon/src/data/caseStudyData.ts",
+          "page": null,
+          "exact_excerpt": "STRICTLY CLOSED TO PUBLIC & FOREIGN APPS (Effective 1 Oct 2026).",
+          "line": 834
+        }
+      ]
+    }
+  ],
+  "hash_placeholder_checks": [
+    {
+      "claimed_exhibit_or_edge": "Form A",
+      "sample_string": "test",
+      "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+      "source_reference": {
+        "source_filename": "output/archon/src/data/caseStudyData.ts",
+        "page": null,
+        "exact_excerpt": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+        "line": 283
+      },
+      "exact_sample_hash_match": true
+    },
+    {
+      "claimed_exhibit_or_edge": "Zefix Arkion",
+      "sample_string": "apple",
+      "sha256": "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b",
+      "source_reference": {
+        "source_filename": "output/archon/src/data/caseStudyData.ts",
+        "page": null,
+        "exact_excerpt": "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b",
+        "line": 635
+      },
+      "exact_sample_hash_match": true
+    },
+    {
+      "claimed_exhibit_or_edge": "SSM Crestline",
+      "sample_string": "password",
+      "sha256": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+      "source_reference": {
+        "source_filename": "output/archon/src/data/caseStudyData.ts",
+        "page": null,
+        "exact_excerpt": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+        "line": 404
+      },
+      "exact_sample_hash_match": true
+    },
+    {
+      "claimed_exhibit_or_edge": "Trust deed",
+      "sample_string": "5",
+      "sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+      "source_reference": {
+        "source_filename": "output/archon/src/data/caseStudyData.ts",
+        "page": null,
+        "exact_excerpt": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+        "line": 333
+      },
+      "exact_sample_hash_match": true
+    },
+    {
+      "claimed_exhibit_or_edge": "SWIFT MT103",
+      "sample_string": "abcd",
+      "sha256": "88d4266fd4e6338d13b845fcf289579d209c897823b9217da3e161936f031589",
+      "source_reference": {
+        "source_filename": "output/archon/src/data/caseStudyData.ts",
+        "page": null,
+        "exact_excerpt": "88d4266fd4e6338d13b845fcf289579d209c897823b9217da3e161936f031589",
+        "line": 449
+      },
+      "exact_sample_hash_match": true
+    },
+    {
+      "claimed_exhibit_or_edge": "High Court",
+      "sample_string": "foo",
+      "sha256": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
+      "source_reference": {
+        "source_filename": "output/archon/src/data/caseStudyData.ts",
+        "page": null,
+        "exact_excerpt": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
+        "line": 494
+      },
+      "exact_sample_hash_match": true
+    },
+    {
+      "claimed_exhibit_or_edge": "Labuan trustee edge",
+      "sample_string": "4",
+      "sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+      "source_reference": {
+        "source_filename": "output/archon/src/data/caseStudyData.ts",
+        "page": null,
+        "exact_excerpt": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+        "line": 311
+      },
+      "exact_sample_hash_match": true
+    },
+    {
+      "claimed_exhibit_or_edge": "ICIJ ownership edge",
+      "sample_string": "\n",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "source_reference": {
+        "source_filename": "output/archon/src/data/caseStudyData.ts",
+        "page": null,
+        "exact_excerpt": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "line": 381
+      },
+      "exact_sample_hash_match": true
+    }
+  ],
+  "printed_pdf_digest_checks": [
+    {
+      "source_filename": "archon-forensic-dossier-2026-12-21 2.pdf",
+      "page": 4,
+      "exact_excerpt": "Report SHA-256 Digest: a985faafd8a0104af78e87e5b7b13b1b3c55ef3bb8a1aa5abaff91b21ba5db2f",
+      "printed_digest": "a985faafd8a0104af78e87e5b7b13b1b3c55ef3bb8a1aa5abaff91b21ba5db2f",
+      "actual_pdf_sha256": "948d4e9fbf15969a7f49a8ea93c006d96c23094798a68f4ac3009887ba2bfd1e",
+      "matches_pdf_bytes": false
+    },
+    {
+      "source_filename": "archon-forensic-dossier-2026-12-22.pdf",
+      "page": 4,
+      "exact_excerpt": "Report SHA-256 Digest: feb8ca19350353bb9ca1683af0071b0d993ece1f476d078b41545d36ae2fa7c0",
+      "printed_digest": "feb8ca19350353bb9ca1683af0071b0d993ece1f476d078b41545d36ae2fa7c0",
+      "actual_pdf_sha256": "ce1f6c61ecb33788c72c3b8ece6f586cae76af0b3095f539a365e59bc26d6421",
+      "matches_pdf_bytes": false
+    }
+  ],
+  "independent_checks": {
+    "iban": "CH9300767000USD000001",
+    "length": 21,
+    "mod97_remainder": 31,
+    "expected_remainder": 1,
+    "execution_date": "2017-10-14",
+    "weekday": "Saturday",
+    "dob_delta_days": 2519,
+    "dob_calendar_delta": "6 years, 10 months, 23 days",
+    "reported_amount_subtraction_usd": {
+      "balance": 14200000,
+      "fixture_transfer": 1450000,
+      "difference": 12750000,
+      "proves_real_funds": false
+    },
+    "age_on_2023_08_14": {
+      "1989-10-14": 33,
+      "1996-09-06": 26
+    }
+  },
+  "primary_record_priorities": [
+    {
+      "priority": 1,
+      "purpose": "Establish estate/entitlement",
+      "records": [
+        "Death certificate identifying deceased/date/jurisdiction.",
+        "Will/codicils and probate grant, or intestacy/letters of administration and estate docket.",
+        "Executor authority and correct beneficiary identity/kinship records."
+      ]
+    },
+    {
+      "priority": 2,
+      "purpose": "Trace assets/distributions",
+      "records": [
+        "Estate inventory/valuations, executor accounts and distribution receipts.",
+        "Complete statements/authenticated transfers/cheques tracing specific estate assets.",
+        "Land/share/trust titles and ownership-change instruments."
+      ]
+    },
+    {
+      "priority": 3,
+      "purpose": "Resolve closure/identity separately",
+      "records": [
+        "Certified CIMB opening/closure forms, mandates, statements, cheque/clearing trail and reply.",
+        "Authorized JPN identity/birth/amendment records, deed poll and court orders."
+      ]
+    },
+    {
+      "priority": 4,
+      "purpose": "Authenticate cross-border assertions",
+      "records": [
+        "Separate official exact-ID registry/gazette originals.",
+        "Executed trust deed/amendments and trustee asset/distribution records.",
+        "Bank-authenticated Form A/IBAN/SWIFT/balances and certified court/agency records."
+      ]
+    }
+  ]
+}

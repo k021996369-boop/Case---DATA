@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "project": "Archon Court Evidence",
+  "recordedAt": "2026-12-23T19:45:06+08:00",
+  "timezone": "Asia/Kuala_Lumpur",
+  "purpose": "Initial separately logged Sabah and Sarawak court-portal access probes. These are not completed case searches.",
+  "plannedQuery": "Kavinath Ganesan",
+  "privacy": "No national identity number or other personal identifier was submitted or stored.",
+  "runs": [
+    {
+      "runId": "ARCHON-MY-SABAH-20261223-001",
+      "jurisdiction": "Sabah",
+      "stateCode": "12",
+      "query": "Kavinath Ganesan",
+      "querySubmitted": false,
+      "stateFilterApplied": false,
+      "outcome": "INACCESSIBLE",
+      "status": "BLOCKED_BEFORE_QUERY",
+      "probes": [
+        {
+          "source": "Sabah & Sarawak e-Kehakiman case search",
+          "url": "https://ekss-portal.kehakiman.gov.my/portals/web/home/list_search_case?case_no=&ic_no=&name=Kavinath+Ganesan&state_id=12",
+          "observation": "The direct URL could not be retrieved by the available page-fetch tool.",
+          "result": "No case result observed; the query was not executed by the portal."
+        },
+        {
+          "source": "CMS-A case search",
+          "url": "https://ekss-cmsa.kehakiman.gov.my/apps/ekss/cap/search_cases/list",
+          "observation": "Page text exposed case-number, I.C.-number and name fields, but displayed an AJAX error and a session-timeout/login message.",
+          "result": "Search form backend unavailable in this check; no query submitted."
+        },
+        {
+          "source": "CMS-A judgments",
+          "url": "https://ekss-cmsa.kehakiman.gov.my/apps/ekss/cap/judgments/list/",
+          "observation": "Direct page retrieval failed.",
+          "result": "No judgment search executed."
+        }
+      ],
+      "limitations": [
+        "Sabah state filter was not applied in a live portal session.",
+        "No case-number or party-name query was submitted to a court database.",
+        "No-result cannot be inferred from inaccessible pages.",
+        "Coverage of historical or subordinate-court records remains unverified."
+      ],
+      "nextStep": "Retry through a live public browser session; confirm Sabah selection in the portal, submit the exact party-name query, and save the displayed result or error."
+    },
+    {
+      "runId": "ARCHON-MY-SARAWAK-20261223-001",
+      "jurisdiction": "Sarawak",
+      "stateCode": "13",
+      "query": "Kavinath Ganesan",
+      "querySubmitted": false,
+      "stateFilterApplied": false,
+      "outcome": "INACCESSIBLE",
+      "status": "BLOCKED_BEFORE_QUERY",
+      "probes": [
+        {
+          "source": "Sabah & Sarawak e-Kehakiman case search",
+          "url": "https://ekss-portal.kehakiman.gov.my/portals/web/home/list_search_case?case_no=&ic_no=&name=Kavinath+Ganesan&state_id=13",
+          "observation": "The direct URL could not be retrieved by the available page-fetch tool.",
+          "result": "No case result observed; the query was not executed by the portal."
+        },
+        {
+          "source": "CMS-A case search",
+          "url": "https://ekss-cmsa.kehakiman.gov.my/apps/ekss/cap/search_cases/list",
+          "observation": "Page text exposed case-number, I.C.-number and name fields, but displayed an AJAX error and a session-timeout/login message.",
+          "result": "Search form backend unavailable in this check; no query submitted."
+        },
+        {
+          "source": "CMS-A judgments",
+          "url": "https://ekss-cmsa.kehakiman.gov.my/apps/ekss/cap/judgments/list/",
+          "observation": "Direct page retrieval failed.",
+          "result": "No judgment search executed."
+        }
+      ],
+      "limitations": [
+        "Sarawak state filter was not applied in a live portal session.",
+        "No case-number or party-name query was submitted to a court database.",
+        "No-result cannot be inferred from inaccessible pages.",
+        "Coverage of historical or subordinate-court records remains unverified."
+      ],
+      "nextStep": "Retry through a live public browser session; confirm Sarawak selection in the portal, submit the exact party-name query, and save the displayed result or error."
+    }
+  ],
+  "separateWebIndexCheck": {
+    "engine": "ChatGPT web search",
+    "queries": [
+      "\"Kavinath Ganesan\" site:kehakiman.gov.my",
+      "\"Kavinath Ganesan\" site:ekss-portal.kehakiman.gov.my",
+      "\"Kavinath Ganesan\" site:ekss-cmsa.kehakiman.gov.my"
+    ],
+    "outcome": "NO_RESULTS_RETURNED_BY_INDEX",
+    "meaning": "The search engine returned no results for these exact site-limited queries at the time checked. This is not an official court-portal no-hit and does not establish that no case exists."
+  }
+}
